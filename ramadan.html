@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Ramadan Love</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:pink;
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* قلوب متحركة */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:red;
+    animation: fall 6s linear infinite;
+    font-size:20px;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(110vh);}
+}
+
+#page1, #page2, #page3{
+    display:none;
+    padding:40px 20px;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    cursor:pointer;
+}
+
+.love-text{
+    width:70%;
+    margin:auto;
+    text-align:right;
+    line-height:2;
+    font-size:18px;
+}
+
+.top-names{
+    font-size:22px;
+    margin-top:10px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- القلوب -->
+<script>
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- صفحة الباسورد -->
+<div id="page1" style="display:block;">
+    <h2>ادخل الباسورد</h2>
+    <input type="password" id="pass1">
+    <button onclick="checkPass1()">دخول</button>
+</div>
+
+<!-- صفحة الاسم -->
+<div id="page2">
+    <h2>اسم الدلع ؟</h2>
+    <input type="text" id="pass2">
+    <button onclick="checkPass2()">دخول</button>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="page3">
+    <div class="top-names">❤️ عمر ❤️ &nbsp;&nbsp; ❤️ شهد ❤️</div>
+    <h1>رمضان كريم 🌙</h1>
+
+    <div class="love-text">
+كل سنة وانتي طيبة يا أجمل إنسانة دخلت حياتي 💖  
+أول رمضان ليا معاكي وهيكون أحلى رمضان إن شاء الله  
+
+رغم إن بينا مسافة، وجودك في حياتي مفرق معايا جدًا  
+كلامنا البسيط بيهون عليا يومي  
+وجودك في يومي بيخليني أبص للدنيا بنظرة أحسن  
+
+يمكن لسه مقابلناش بعض  
+بس إحساسي ناحيتك حقيقي وبحبك من كل قلبي  
+
+بدعي في الشهر الكريم إنك تكوني معايا دايمًا  
+ويجمع بينا في الحلال إن شاء الله 🤍  
+
+كل رمضان وانتي بخير  
+وربنا يكتبلك السعادة والراحة والنجاح 🌸
+    </div>
+</div>
+
+<script>
+function checkPass1(){
+    if(document.getElementById("pass1").value=="1234"){
+        page1.style.display="none";
+        page2.style.display="block";
+    }else{
+        alert("الباسورد غلط");
+    }
+}
+
+function checkPass2(){
+    if(document.getElementById("pass2").value.toLowerCase()=="shosho"){
+        page2.style.display="none";
+        page3.style.display="block";
+    }else{
+        alert("الاسم غلط");
+    }
+}
+</script>
+
+</body>
+</html>
